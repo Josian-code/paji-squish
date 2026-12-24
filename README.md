@@ -5,15 +5,16 @@
 <h1 align="center">啪叽脆皮捏捏 · Paji Squish</h1>
 
 <p align="center">
-  <strong><a href="https://josian-code.github.io/paji-squish/">▶ 在线试玩</a></strong>　·　
-  <a href="https://www.douyin.com/search/%E5%95%AA%E5%8F%BD%E8%84%86%E7%9A%AE%E6%8D%8F%E6%8D%8F">抖音搜「啪叽脆皮捏捏」</a>　·　
-  <a href="#自己跑起来">本地运行</a>　·　
-  <a href="DEVELOPMENT.md">开发与建模</a>
+  <a href="https://josian-code.github.io/paji-squish/"><img src="media/play.png" width="212" alt="立即在线试玩《啪叽脆皮捏捏》"></a><br>
+  <a href="https://josian-code.github.io/paji-squish/">https://josian-code.github.io/paji-squish/</a><br>
+  <sub>手机、电脑打开就能玩，无需登录或安装。</sub>
 </p>
 
 <p align="center">
+  <strong>抖音小站播放量 38.76 万次</strong> · <a href="media/douyin-plays.png">查看后台截图</a> ·
+  <a href="https://www.douyin.com/search/%E5%95%AA%E5%8F%BD%E8%84%86%E7%9A%AE%E6%8D%8F%E6%8D%8F">抖音搜「啪叽脆皮捏捏」</a><br>
   100 款捏捏　／　11 种可选材质　／　双指撕拉　／　自制配方<br>
-  <sub>v1.5.5 丰盈夹心　·　Three.js + WebGL　·　MIT</sub>
+  <sub>v1.5.5 丰盈夹心　·　Three.js + WebGL　·　MIT　·　<a href="#自己跑起来">本地运行</a>　·　<a href="DEVELOPMENT.md">开发与建模</a></sub>
 </p>
 
 第一下，点左上角那块粉色果冻。听到脆响后，沿着裂口慢慢推到中间。换两根手指往外一拉，看看碎壳和夹心会落到哪里。
@@ -101,6 +102,15 @@ npm start
 这个仓库基于抖音小站的 **v1.5.5「丰盈夹心」**。公开版保留 100 个款式位、自由揉捏、手作和收藏系统。16 款表情换成了原创表情糖，保留有出处的部分实录和动作字幕。平台 SDK、未确认分发许可的原图与录音、账号信息和存档均未包含在仓库里。
 
 **作者 [Josian](https://github.com/Josian-code)**　·　在抖音搜索 [啪叽脆皮捏捏](https://www.douyin.com/search/%E5%95%AA%E5%8F%BD%E8%84%86%E7%9A%AE%E6%8D%8F%E6%8D%8F)，看看小站版的玩法。
+
+<details>
+<summary>查看抖音小站的播放量截图</summary>
+
+抖音后台的「我的指标」为 **38.76 万次**，「同类作者」为 **50 次**。这组数据仅反映截图时的小站播放量。
+
+<img src="media/douyin-plays.png" width="320" alt="抖音后台播放量图表，我的指标为 38.76 万，同类作者为 50">
+
+</details>
 
 有喜欢的夹心，或遇到哪一款捏起来不顺手，欢迎[提一个 Issue](https://github.com/Josian-code/paji-squish/issues)。写下款式、手感设置、设备和手指怎么动，就能帮我还原现场。
 
