@@ -1,0 +1,12 @@
+# Keep builds, local state and unlicensed SDKs out of the repository.
+.DS_Store
+node_modules/
+.local/
+.env
+.env.*
+*.log
+*.blend1
+__pycache__/
+.douyin-interact-bridge-cli/
+douyin-interact-bridge-sdk.js
+*.zip

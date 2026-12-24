@@ -1,0 +1,16 @@
+{
+  "name": "paji-squish",
+  "version": "1.5.5",
+  "description": "啪叽脆皮捏捏 · 用手指戳破糖壳，再揉一揉里面的夹心",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Josian-code",
+  "repository": "github:Josian-code/paji-squish",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "station": "node tools/prepare-station.mjs"
+  }
+}

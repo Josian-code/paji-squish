@@ -1,0 +1,77 @@
+{
+  "detailEntry": "scenes/detail.js",
+  "subPackages": [
+    {
+      "name": "soft",
+      "entry": "scenes/soft.js"
+    },
+    {
+      "name": "fresh",
+      "entry": "scenes/fresh.js"
+    },
+    {
+      "name": "snack",
+      "entry": "scenes/snack.js"
+    },
+    {
+      "name": "summer",
+      "entry": "scenes/summer.js"
+    },
+    {
+      "name": "store",
+      "entry": "scenes/store.js"
+    },
+    {
+      "name": "pop",
+      "entry": "scenes/pop.js"
+    },
+    {
+      "name": "cute",
+      "entry": "scenes/cute.js"
+    },
+    {
+      "name": "jelly",
+      "entry": "scenes/jelly.js"
+    },
+    {
+      "name": "bakery",
+      "entry": "scenes/bakery.js"
+    },
+    {
+      "name": "lagoon",
+      "entry": "scenes/lagoon.js"
+    },
+    {
+      "name": "candy",
+      "entry": "scenes/candy.js"
+    },
+    {
+      "name": "springs",
+      "entry": "scenes/springs.js"
+    },
+    {
+      "name": "pastry",
+      "entry": "scenes/pastry.js"
+    },
+    {
+      "name": "island",
+      "entry": "scenes/island.js"
+    },
+    {
+      "name": "friends",
+      "entry": "scenes/friends.js"
+    },
+    {
+      "name": "bistro",
+      "entry": "scenes/bistro.js"
+    },
+    {
+      "name": "orchard",
+      "entry": "scenes/orchard.js"
+    },
+    {
+      "name": "dreams",
+      "entry": "scenes/dreams.js"
+    }
+  ]
+}

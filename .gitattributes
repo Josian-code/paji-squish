@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.bin binary
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.ttf binary
+docs/vendor/** linguist-vendored -whitespace
+docs/fonts/OFL-NotoSansSC.txt -whitespace
+docs/*Spans.js linguist-generated
+docs/spans*.js linguist-generated
+docs/molds.js linguist-generated
+docs/inserts.js linguist-generated
+docs/hitMap.js linguist-generated
+docs/prior100.js linguist-generated

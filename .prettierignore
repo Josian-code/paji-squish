@@ -1,0 +1,11 @@
+docs/vendor/
+docs/*Spans.js
+docs/spans*.js
+docs/hitMap.js
+docs/prior100.js
+docs/profiles.js
+docs/inserts.js
+docs/molds.js
+docs/lineBeats.js
+docs/lineLengths.js
+.local/
