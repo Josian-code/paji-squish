@@ -379,9 +379,13 @@ export function makePaper(view) {
     },
     tile(id, x, y, size) {
       const atlas = view.images.catalog
-      if (atlas)
-        c.drawImage(atlas, (id % 10) * 160, Math.floor(id / 10) * 160, 160, 160, x, y, size, size)
-      else disk(x + size / 2, y + size / 2, size * 0.33, '#e3c6a780')
+      if (atlas) {
+        const step = atlas.width / 10
+        c.drawImage(atlas, (id % 10) * step, Math.floor(id / 10) * step, step, step, x, y, size, size)
+      } else {
+        disk(x + size / 2, y + size / 2, size * 0.33, '#e3c6a780')
+        text('加载中', x + size / 2, y + size / 2, 11, hot)
+      }
     },
     get H() {
       return H

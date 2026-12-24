@@ -162,10 +162,12 @@ void main(){
   function makePockets(viewport, scene, wrap) {
     const models = {},
       pool = []
+    let disposed = false
     async function load() {
       const res = await fetch('assets/models/pockets.bin')
       if (!res.ok) throw Error('小物件')
       const bytes = await res.arrayBuffer()
+      if (disposed || models[pocketShapes[0]]) return
       let offset = 0
       for (const key of pocketShapes) {
         const header = new DataView(bytes, offset, 8),
@@ -408,8 +410,7 @@ void main(){
             a,
             18,
           )
-        if (idx >= 0 && (!models[k] || !skins.pockets)) continue
-        if (idx >= 0 && draws < 8) {
+        if (idx >= 0 && models[k] && skins.pockets && draws < 8) {
           if (!pool[draws]) {
             const vec = () => ({ value: new Vector4() })
             const obj = object(
@@ -449,7 +450,7 @@ void main(){
             y,
             r * rx * (1 + push * 0.19),
             r * ry * (1 - push * 0.43),
-            palette[p.color],
+            palette[p.color] || palette.gold,
             soap ? 2 : 1,
             a,
             32,
@@ -497,6 +498,7 @@ void main(){
       clear,
       load,
       dispose() {
+        disposed = true
         for (const g of Object.values(models)) g.dispose()
       },
     }

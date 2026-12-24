@@ -7,6 +7,7 @@ import { decodeMesh } from '../docs/lattice.js'
 import molds from '../docs/molds.js'
 import inserts from '../docs/inserts.js'
 import profiles from '../docs/profiles.js'
+import { webImages } from '../docs/platform.js'
 import recorded from '../docs/recorded.js'
 
 const file = (path) => new URL('../docs/' + path, import.meta.url)
@@ -54,4 +55,20 @@ test('Material sound banks, piano keys and credited recordings are present', () 
   const credits = readFileSync(file('licenses/field-recordings.txt'), 'utf8')
   for (const take of recorded) assert(credits.includes('line' + take + '.mp3'))
   for (let n = 0; n < 9; n++) assert(existsSync(file('assets/audio/note' + n + '.mp3')))
+})
+
+test('Each compact web texture has a PNG fallback and the first toy is preloaded', () => {
+  for (const name of webImages) {
+    const png = name === 'catalog' ? 'detail/assets/catalog.png' : 'assets/skins/' + name + '.png'
+    const bytes = readFileSync(file('web/' + name + '.webp'))
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', name)
+    assert(bytes.length < readFileSync(file(png)).length, name)
+  }
+  const html = readFileSync(file('index.html'), 'utf8')
+  for (const pose of [0, 2]) {
+    const key = toys[firstItem].id + pose
+    for (const src of ['assets/models/' + key + '.bin', 'assets/skins/' + key + '.png']) {
+      assert(html.includes('href="' + src + '"'), src)
+    }
+  }
 })

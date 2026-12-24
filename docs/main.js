@@ -74,13 +74,11 @@ function placeholder(toy) {
       size,
       size,
     )
-    ui.text('正在加载…', 160, h - 66, 17, ui.hot)
-  } else if (toy && view.images.catalog) {
-    ui.tile(toy.item, 28, ui.H / 2 - 154, 264)
-    ui.text(toy.title, 160, ui.H / 2 + 121, 23)
+  } else if (toy) {
+    if (view.images.catalog) ui.tile(toy.item, 48, ui.H / 2 - 144, 224)
+    ui.text(toy.title, 160, view.images.catalog ? ui.H / 2 + 105 : ui.H * 0.41, 23)
   } else ui.brand(ui.H * 0.41)
-  if (failed) ui.text('资源载入失败，点一下重试', 160, ui.H * 0.79, 17)
-  else if (!toy && !view.images.first) ui.text('正在加载…', 160, ui.H * 0.55, 17, ui.hot)
+  ui.text(failed ? '资源载入失败，点一下重试' : '正在加载…', 160, ui.H - 66, 17, ui.hot)
   view.upload()
   view.paint(null, null, clock(), width, height)
   last = 0
@@ -200,12 +198,30 @@ function tick() {
     ready()
     if (wanted === 'feed') setTimeout(fetchDetail, 40)
     archive.read()
+    loadKeepsakes()
   }
   if (!slide?.busy) prepareToy(toy)
   if (active.canPrime && !slide.busy) slide.prepare()
   cache.trim([toy?.item, game.current.item, slide?.incoming?.item])
   if (moving || dirty || active.deskActive || slide?.animating) schedule()
   else last = 0
+}
+// Start only after presenting the first interactive frame. A transient failure
+// leaves a colored prize in place and can be retried when opening the album.
+let keepsakeJob
+function loadKeepsakes() {
+  if (!view.loadKeepsakes || keepsakeJob || disposed) return
+  keepsakeJob = view
+    .loadKeepsakes()
+    .then(() => {
+      if (disposed) return
+      paperKey = null
+      invalidate(true)
+    })
+    .catch((error) => {
+      keepsakeJob = null
+      console.warn('小彩蛋加载失败', error)
+    })
 }
 function fetchDetail() {
   if (disposed || detail || detailLoading) return
@@ -308,7 +324,8 @@ function pointer(e) {
     schedule()
     return
   }
-  if (active === detail && !active.toy && !view.images.catalog && !atlasJob) {
+  if (active === detail && active.listOffset != null) loadKeepsakes()
+  if (active === detail && active.listOffset != null && !view.images.catalog && !atlasJob) {
     atlasJob = view
       .atlas()
       .then(() => invalidate(true))

@@ -10,6 +10,13 @@
   <script type="importmap">
     { "imports": { "three": "./vendor/three/build/three.module.js" } }
   </script>
+  <link rel="modulepreload" href="vendor/three/build/three.module.js">
+  <link rel="modulepreload" href="main.js">
+  <link rel="modulepreload" href="scenes/detail.js">
+  <link rel="preload" as="fetch" crossorigin href="assets/models/jellykey0.bin">
+  <link rel="preload" as="fetch" crossorigin href="assets/models/jellykey2.bin">
+  <link rel="preload" as="image" href="assets/skins/jellykey0.png">
+  <link rel="preload" as="image" href="assets/skins/jellykey2.png">
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -19,14 +26,20 @@
     }
     html, body { margin: 0; height: 100%; overflow: hidden; background: #ffefd5; overscroll-behavior: none; }
     canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-touch-callout: none; user-select: none; }
-    #loading { position: absolute; top: 44%; left: 50%; transform: translate(-50%,-50%);
-      max-width: 80%; width: max-content; margin: 0; text-align: center; color: #3c4133; font: bold 18px/1.6 system-ui,sans-serif;
-      padding: 15px 22px; border-radius: 18px; background: #fff8eb; pointer-events: none; }
+    #loading { position: absolute; top: 46%; left: 50%; transform: translate(-50%,-50%);
+      max-width: 84%; width: max-content; margin: 0; text-align: center; color: #34633e;
+      font: bold 16px/1.6 system-ui,sans-serif; pointer-events: none; }
+    #loading img { display: block; width: min(70vw, 40vh, 288px); height: auto; }
+    #loading strong { font-size: 26px; color: #213c2c; }
   </style>
 </head>
 <body>
   <canvas id="game" aria-label="啪叽脆皮捏捏。轻点破壳、长按捏爆，拖动揉开夹心。"></canvas>
-  <p id="loading" aria-live="polite">正在摆好果冻九宫格…</p>
+  <p id="loading" aria-live="polite">
+    <strong>啪叽脆皮捏捏</strong>
+    <img src="assets/skins/first.png" alt="" width="288" height="288" fetchpriority="high">
+    正在摆好果冻九宫格…
+  </p>
   <script src="browser.js"></script>
   <script type="module" src="main.js"></script>
 </body>

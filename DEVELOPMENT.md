@@ -53,11 +53,12 @@ blender --background --factory-startup --python-exit-code 1 \
 python3 -m venv .local/venv
 .local/venv/bin/python -m pip install numpy "Pillow>=9.1"
 .local/venv/bin/python tools/candies.py
+.local/venv/bin/python tools/web-images.py
 git diff --stat -- docs
 node --test tests/assets.test.mjs
 ```
 
-生成范围是索引 27 到 42 的模型和贴图、`castSpans.js`、`molds.js`、`inserts.js` 和 `detail/assets/catalog.png`。不同版本的图像编码器可能产生不同的 PNG 文件。调整款式时请保持已有编号稳定，存档和素材表都引用这些编号。
+生成范围是索引 27 到 42 的模型和贴图、`castSpans.js`、`molds.js`、`inserts.js` 和 `detail/assets/catalog.png`。[web-images.py](tools/web-images.py) 使用支持 WebP 的 Pillow 更新 `docs/web/` 中的网页贴图，含图鉴缩略图。浏览器加载 WebP 失败时会重试原 PNG。小站直接使用 PNG。不同版本的图像编码器可能产生不同的图片文件。调整款式时请保持已有编号稳定，存档和素材表都引用这些编号。
 
 ## 验证修改
 

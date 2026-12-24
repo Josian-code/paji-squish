@@ -1,3 +1,4 @@
+import { webImages } from './platform.js'
 import { makeContact } from './contact.js'
 import { makeMold } from './moldSurface.js'
 import { makeSurface } from './volumeSurface.js'
@@ -231,23 +232,32 @@ export function createRenderer(canvas) {
         if (texture) skins[key] = filtered(new Texture(im), false, key !== 'film')
         resolve()
       }
-      im.onerror = () => reject(Error('贴图 ' + key))
-      im.src = key === 'catalog' ? 'detail/assets/catalog.png' : root + 'assets/skins/' + key + '.png'
+      const png =
+        key === 'catalog' ? 'detail/assets/catalog.png' : root + 'assets/skins/' + key + '.png'
+      let compact = webImages?.has(key)
+      im.onerror = () => {
+        if (!compact || disposed) return reject(Error('贴图 ' + key))
+        compact = false
+        im.src = png
+      }
+      im.src = compact ? 'web/' + key + '.webp' : png
     })
   }
+  function loadKeepsakes() {
+    return Promise.all([image('pockets'), pockets.load()])
+  }
   async function load() {
+    // The browser can start playing while the optional prize models are in flight.
     const jobs = [
+      loadToy(toys[firstItem].id, ''),
+      image('table', false),
       image('garnishes'),
       image('trinkets'),
-      image('pockets'),
-      pockets.load(),
-      image('table', false),
-      image('pulp', false),
-      image('cores', false),
       image('film'),
       image('liner'),
     ]
-    await Promise.all([...jobs, loadToy(toys[firstItem].id, '')])
+    if (!webImages) jobs.push(loadKeepsakes())
+    await Promise.all(jobs)
   }
   function loadToy(n, root) {
     const jobs = []
@@ -444,6 +454,7 @@ export function createRenderer(canvas) {
     context2d,
     images,
     load,
+    loadKeepsakes: webImages ? loadKeepsakes : null,
     first: () => image('first', false),
     loadToy,
     release,

@@ -15,6 +15,7 @@ const target = await mkdtemp(join(local, 'station-'))
 const webOnly = new Set([
   'index.html',
   'browser.js',
+  'web',
   'icon.png',
   '.nojekyll',
   'douyin-interact-bridge-sdk.js',
@@ -25,5 +26,8 @@ await cp(join(root, 'docs'), target, {
 })
 await copyFile(join(root, 'tools', 'station.html'), join(target, 'index.html'))
 await copyFile(resolve(sdk), join(target, 'douyin-interact-bridge-sdk.js'))
-await writeFile(join(target, 'platform.js'), 'export const archiveInterval = 3050\n')
+await writeFile(
+  join(target, 'platform.js'),
+  'export const archiveInterval = 3050\nexport const webImages = null\n',
+)
 console.log(target)

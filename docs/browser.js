@@ -1,6 +1,7 @@
 // Only loaded by the browser edition. The optional station build uses its own SDK.
 ;(() => {
   const key = 'paji-squish:archive:1'
+  const status = document.querySelector('#loading')
   const scene = new URLSearchParams(location.search).get('scene') === 'feed' ? 'feed' : 'detail'
   const safeArea = () => {
     const style = getComputedStyle(document.documentElement)
@@ -23,9 +24,13 @@
     if (!navigator.vibrate?.(ms)) options?.fail?.()
   }
   window.dy = {
-    deferFeedReady: () => () => {
-      document.documentElement.dataset.ready = scene
-      document.querySelector('#loading')?.remove()
+    deferFeedReady: () => {
+      // Once the module graph is ready the canvas draws its own loading and retry UI.
+      status.hidden = true
+      return () => {
+        document.documentElement.dataset.ready = scene
+        status.remove()
+      }
     },
     getSafeArea: safeArea,
     refreshSafeArea: safeArea,
@@ -64,8 +69,8 @@
     canvas.setPointerCapture(e.pointerId)
   })
   canvas.addEventListener('contextmenu', (e) => e.preventDefault())
-  const status = document.querySelector('#loading')
   const fail = () => {
+    status.hidden = false
     status.textContent = '载入未完成，请检查网络及浏览器的 WebGL 支持，再刷新试试。'
     status.setAttribute('role', 'alert')
   }
@@ -74,9 +79,5 @@
   } else {
     window.addEventListener('error', fail, { once: true })
     window.addEventListener('unhandledrejection', fail, { once: true })
-    // The in-game retry prompt must remain clickable if an asset cannot load.
-    setTimeout(() => {
-      if (status.isConnected && !status.hasAttribute('role')) status.remove()
-    }, 12000)
   }
 })()
